@@ -8,4 +8,4 @@ docker build -t anomaly-workbench .
 docker run --rm -p 80:8001 -e SWISS_AI_API_KEY=XXXXXXXXX --name anomaly-container anomaly-workbench
 ```
 
-3) Launch your local webbrowser and navigate to: http://localhost:8001
+3) Launch your local webbrowser and navigate to: http://localhost
