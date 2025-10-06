@@ -15,7 +15,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Fase 6: Diciamo a Docker che il nostro server ascolta sulla porta 8001
-EXPOSE 8001
+EXPOSE 443
 
 # Fase 7: Il comando che verrà eseguito all'avvio del container
 CMD ["python", "proxy_server.py"]

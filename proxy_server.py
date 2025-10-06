@@ -1,13 +1,17 @@
 import http.server
 import socketserver
+import ssl
 import requests
 import json
 import os
 
 # --- CONFIGURATION ---
-PORT = 8001
+PORT = 443
+
 SWISSCOM_API_URL = 'https://api.swisscom.com/layer/swiss-ai-weeks/apertus-70b/v1/chat/completions'
 API_KEY = os.environ.get('SWISS_AI_API_KEY')
+KEY_FILE = "/certs/phil-nylund.de_private_key.key"
+CERT_FILE = "/certs/phil-nylund.de_ssl_certificate.cer"
 
 
 class CORSRequestHandler(http.server.SimpleHTTPRequestHandler):
@@ -85,6 +89,13 @@ if __name__ == "__main__":
     os.chdir(os.path.dirname(os.path.abspath(__file__)) or '.')
 
     with socketserver.TCPServer(("", PORT), CORSRequestHandler) as httpd:
+        httpd.socket = ssl.wrap_socket(
+            httpd.socket,
+            keyfile=KEY_FILE,
+            certfile=CERT_FILE,
+            server_side=True
+        )
+        
         print(f"Server (v4 - Correct Payload) avviato su http://localhost:{PORT}")
         print(f"Serving files from: {os.getcwd()}")
         print("Open http://localhost:8001/index.html in your browser.")
